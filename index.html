@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Il mio Store di Coding 💻</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .prodotto { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 8px; }
+        #carrello { background: #f9f9f9; padding: 15px; border: 2px solid #000; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>Servizi di Alessandro 🚀</h1>
+
+    <div class="prodotto">
+        <h3>Script Python (Automazione)</h3>
+        <p>Prezzo: 50 CHF</p>
+        <button onclick="aggiungi('Script Python', 50)">Aggiungi al Carrello</button>
+    </div>
+
+    <div class="prodotto">
+        <h3>Sito Web Base (HTML/CSS)</h3>
+        <p>Prezzo: 120 CHF</p>
+        <button onclick="aggiungi('Sito Web', 120)">Aggiungi al Carrello</button>
+    </div>
+
+    <div id="carrello">
+        <h2>Il Tuo Carrello 🛒</h2>
+        <ul id="lista-carrello"></ul>
+        <p><strong>Totale: <span id="totale">0</span> CHF</strong></p>
+        
+        <button onclick="pagaOra()" id="btn-paga" style="display:none; background: #ffc439; padding: 10px 20px; border: none; cursor: pointer; font-weight: bold;">
+            Paga con PayPal
+        </button>
+    </div>
+
+    <script>
+        let carrello = [];
+        let totale = 0;
+
+        function aggiungi(nome, prezzo) {
+            carrello.push({nome, prezzo});
+            totale += prezzo;
+            aggiornaInterfaccia();
+        }
+
+        function aggiornaInterfaccia() {
+            const lista = document.getElementById('lista-carrello');
+            lista.innerHTML = "";
+            carrello.forEach(item => {
+                lista.innerHTML += `<li>${item.nome} - ${item.prezzo} CHF</li>`;
+            });
+            document.getElementById('totale').innerText = totale;
+            if(totale > 0) document.getElementById('btn-paga').style.display = "block";
+        }
+
+        function pagaOra() {
+            // Questo link "costruisce" la richiesta per PayPal
+            // NOTA: PayPal.me non supporta i dettagli, quindi usiamo l'URL diretto al carrello di papà
+            const emailPapa = "latuaemail@esempio.ch"; // Qui andrebbe l'email di PayPal di tuo papà
+            const url = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${emailPapa}&currency_code=CHF&amount=${totale}&item_name=Servizi%20Coding%20Alessandro`;
+            
+            window.location.href = url;
+        }
+    </script>
+
+</body>
+</html>
