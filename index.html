@@ -1,68 +1,157 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
-    <title>Il mio Store di Coding 💻</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alessandro's Tech Store 📦</title>
     <style>
-        body { font-family: sans-serif; padding: 20px; }
-        .prodotto { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 8px; }
-        #carrello { background: #f9f9f9; padding: 15px; border: 2px solid #000; margin-top: 20px; }
+        /* STILE AMAZON BY GEMINI & ALESSANDRO */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #eaeded;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #131921;
+            padding: 10px 20px;
+            color: white;
+            text-align: center;
+            border-bottom: 4px solid #f08804;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .prodotto {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .info h3 {
+            margin: 0;
+            color: #007185;
+        }
+        .prezzo {
+            color: #B12704;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        button {
+            background-color: #ffd814;
+            border: 1px solid #fcd200;
+            border-radius: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #f7ca00; }
+
+        #carrello {
+            background: white;
+            border: 2px solid #131921;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        #lista-carrello {
+            list-style: none;
+            padding: 0;
+            border-bottom: 1px solid #ddd;
+        }
+        #lista-carrello li {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .totale-box {
+            text-align: right;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        #btn-paga {
+            display: none;
+            width: 100%;
+            background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+            border: 1px solid #a88734;
+            color: #111;
+            padding: 15px;
+            font-size: 18px;
+        }
     </style>
 </head>
 <body>
 
-    <h1>Servizi di Alessandro 🚀</h1>
+<header>
+    <h1>Alessandro's Tech Store 🚀</h1>
+</header>
 
+<div class="container">
     <div class="prodotto">
-        <h3>Script Python (Automazione)</h3>
-        <p>Prezzo: 50 CHF</p>
-        <button onclick="aggiungi('Script Python', 50)">Aggiungi al Carrello</button>
+        <div class="info">
+            <h3>Script Python Personalizzato</h3>
+            <span>Automazione e Bot</span>
+        </div>
+        <div class="prezzo">50.00 CHF</div>
+        <button onclick="aggiungi('Script Python', 50)">Aggiungi</button>
     </div>
 
     <div class="prodotto">
-        <h3>Sito Web Base (HTML/CSS)</h3>
-        <p>Prezzo: 120 CHF</p>
-        <button onclick="aggiungi('Sito Web', 120)">Aggiungi al Carrello</button>
+        <div class="info">
+            <h3>Sito Web Professionale</h3>
+            <span>HTML, CSS e JS</span>
+        </div>
+        <div class="prezzo">150.00 CHF</div>
+        <button onclick="aggiungi('Sito Web', 150)">Aggiungi</button>
     </div>
 
     <div id="carrello">
-        <h2>Il Tuo Carrello 🛒</h2>
-        <ul id="lista-carrello"></ul>
-        <p><strong>Totale: <span id="totale">0</span> CHF</strong></p>
-        
-        <button onclick="pagaOra()" id="btn-paga" style="display:none; background: #ffc439; padding: 10px 20px; border: none; cursor: pointer; font-weight: bold;">
-            Paga con PayPal
-        </button>
+        <h2>Il tuo Carrello 🛒</h2>
+        <ul id="lista-carrello">
+            <li>Il carrello è vuoto</li>
+        </ul>
+        <div class="totale-box">
+            Totale: <span id="totale">0.00</span> CHF
+        </div>
+        <button id="btn-paga" onclick="pagaOra()">Procedi all'ordine (PayPal)</button>
     </div>
+</div>
 
-    <script>
-        let carrello = [];
-        let totale = 0;
+<script>
+    let carrello = [];
+    let totale = 0;
 
-        function aggiungi(nome, prezzo) {
-            carrello.push({nome, prezzo});
-            totale += prezzo;
-            aggiornaInterfaccia();
-        }
+    function aggiungi(nome, prezzo) {
+        if(carrello.length === 0) document.getElementById('lista-carrello').innerHTML = '';
+        carrello.push({nome, prezzo});
+        totale += prezzo;
+        aggiornaInterfaccia();
+    }
 
-        function aggiornaInterfaccia() {
-            const lista = document.getElementById('lista-carrello');
-            lista.innerHTML = "";
-            carrello.forEach(item => {
-                lista.innerHTML += `<li>${item.nome} - ${item.prezzo} CHF</li>`;
-            });
-            document.getElementById('totale').innerText = totale;
-            if(totale > 0) document.getElementById('btn-paga').style.display = "block";
-        }
+    function aggiornaInterfaccia() {
+        const lista = document.getElementById('lista-carrello');
+        const item = carrello[carrello.length - 1];
+        lista.innerHTML += `<li><span>${item.nome}</span> <b>${item.prezzo.toFixed(2)} CHF</b></li>`;
+        
+        document.getElementById('totale').innerText = totale.toFixed(2);
+        if(totale > 0) document.getElementById('btn-paga').style.display = "block";
+    }
 
-        function pagaOra() {
-            // Questo link "costruisce" la richiesta per PayPal
-            // NOTA: PayPal.me non supporta i dettagli, quindi usiamo l'URL diretto al carrello di papà
-            const emailPapa = "latuaemail@esempio.ch"; // Qui andrebbe l'email di PayPal di tuo papà
-            const url = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${emailPapa}&currency_code=CHF&amount=${totale}&item_name=Servizi%20Coding%20Alessandro`;
-            
-            window.location.href = url;
-        }
-    </script>
+    function pagaOra() {
+        // Cambia questa email con quella di tuo papà!
+        const emailPapa = "latuaemail@esempio.ch"; 
+        const url = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${emailPapa}&currency_code=CHF&amount=${totale}&item_name=Ordine%20Alessandro%20Tech`;
+        window.location.href = url;
+    }
+</script>
 
 </body>
 </html>
